@@ -1,0 +1,59 @@
+name: aiagentcoworkers
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - setuptools
+  - wheel
+
+  # Core runtime + ergonomics
+  - ipython
+  - rich
+  - pyyaml
+  - python-dotenv
+  - pydantic>=2
+  - tenacity
+  - httpx
+  - aiohttp
+
+  # Data / utilities (common in agent projects)
+  - numpy
+  - pandas
+
+  # Dev / quality
+  - pytest
+  - pytest-asyncio
+  - ruff
+  - black
+  - mypy
+  - pre-commit
+
+  # CLI / config helpers
+  - typer
+  - click
+
+  # GitHub integration (PRs, issues, actions)
+  - git
+  - gh
+
+  - pip:
+      # Azure OpenAI + identity
+      - openai>=1.40.0
+      - azure-identity>=1.16.0
+
+      # Agent orchestration (pick your poison; start with one)
+      - langchain>=0.2.10
+      - langchain-community>=0.2.10
+      - langchain-openai>=0.1.17
+
+      # RAG basics (optional but common)
+      - tiktoken
+      - chromadb>=0.5.5
+
+      # GitHub API automation (optional, complements gh CLI)
+      - PyGithub>=2.3.0
+
+      # Logging / tracing (optional)
+      - structlog>=24.1.0
+
